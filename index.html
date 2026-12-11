@@ -26,7 +26,15 @@ footer{grid-area:f;display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-t
 .row{display:grid;grid-template-columns:200px 1fr 60px;gap:8px;align-items:center;margin:4px 0}.row i{height:8px;background:#1d242a}.row i u{display:block;height:100%;background:var(--gn)}
 #tl{max-height:150px;overflow:auto;color:var(--mu)}#tl div b{color:var(--am);font-weight:500;margin-right:8px}
 @media(max-width:900px){html,body{overflow:auto}#app{grid-template:"h" 42px "s" 62vh "f" auto "l" auto "r" auto/1fr;height:auto}#mapBox.big{left:0;right:0}}
-</style></head><body><div id="app">
+</style></head><body>
+<style>
+#loginGate{position:fixed;inset:0;z-index:2147483647;background:#0b0d0f;display:grid;place-items:center;padding:20px}#loginGate form{width:min(360px,100%);background:#13171a;border:1px solid #34404a;padding:28px;display:grid;gap:12px}#loginGate h2{color:#4fd3e0;letter-spacing:.14em}#loginGate input{width:100%;padding:10px;background:#0b0d0f;border:1px solid #34404a;color:#cdd6dc;font:inherit}#loginError{color:#e5484d;min-height:18px}body.loginLocked > :not(#loginGate):not(script):not(style){visibility:hidden}
+</style>
+<div id="loginGate"><form id="loginForm"><h2>SENTINEL</h2><p>AUTHORIZED ACCESS ONLY</p><label for="loginUser">Username</label><input id="loginUser" autocomplete="username" required autofocus><label for="loginPass">Password</label><input id="loginPass" type="password" autocomplete="current-password" required><button class="b p1" type="submit">LOGIN</button><p id="loginError" role="alert"></p></form></div>
+<script>
+(()=>{document.body.classList.add('loginLocked');const gate=document.getElementById('loginGate');gate.addEventListener('keydown',e=>e.stopPropagation());document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();if(document.getElementById('loginUser').value==='pranav'&&document.getElementById('loginPass').value==='rci@0735'){gate.remove();document.body.classList.remove('loginLocked');}else{document.getElementById('loginError').textContent='Invalid username or password.';document.getElementById('loginPass').value='';document.getElementById('loginPass').focus();}});})();
+</script>
+<div id="app">
 <header><b>SENTINEL</b><span id="clock">T+00:00</span><span id="badge">IDLE</span><span id="tsd" style="color:var(--mu)"></span></header>
 <aside id="L"><div class="p"><h3>INCOMING THREAT TELEMETRY</h3><div id="thl"><small style="color:var(--mu)">No tracks. Press INCOMING THREAT.</small></div></div>
 <div class="p"><h3>INTERCEPTOR SNT-01</h3><div class="kv" id="itl"></div></div><div class="p"><h3>VEHICLE CONDITION</h3><div id="gg"></div></div></aside>
